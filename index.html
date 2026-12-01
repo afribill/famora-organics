@@ -174,10 +174,23 @@ a{color:var(--forest);text-decoration-thickness:1px;text-underline-offset:3px;}
 /* visual cards */
 .visual{border-radius:18px;overflow:hidden;background:var(--forest);box-shadow:0 24px 50px -28px rgba(16,42,30,.55);}
 .visual svg,.visual img{display:block;width:100%;height:auto;}
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:38px;}
-@media (max-width:760px){.faq-grid{grid-template-columns:1fr;}}
-.faq-item h3{margin-bottom:9px;}
-.faq-item p{color:var(--ink-soft);font-size:.98rem;}
+.faq-list{display:grid;gap:12px;margin-top:34px;max-width:880px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;}
+.faq-item summary{
+  cursor:pointer;list-style:none;position:relative;
+  padding:17px 56px 17px 22px;
+  font-family:var(--font-display);font-weight:600;font-size:1.01rem;color:var(--forest);
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{
+  content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;
+  border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s;
+}
+.faq-item[open] summary::after{transform:translateY(-25%) rotate(225deg);}
+.faq-item[open]{background:var(--surface);}
+.faq-item summary:hover{background:rgba(212,163,115,.08);}
+.faq-item p{margin:0;padding:0 22px 20px;color:var(--ink-soft);font-size:.97rem;}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
 @media (max-width:860px){.gallery{grid-template-columns:1fr 1fr;}}
 .gallery figure{margin:0;border-radius:12px;overflow:hidden;position:relative;background:#0D2318;}
@@ -552,23 +565,23 @@ textarea{resize:vertical;min-height:132px;}
   <div class="wrap">
     <p class="eyebrow">Frequently Asked</p>
     <h2>Questions clients ask us first</h2>
-    <div class="faq-grid">
-      <div class="faq-item">
-        <h3>What does Biere's Catering Hub do?</h3>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What does Biere's Catering Hub do?</summary>
         <p>Biere's Catering Hub is the food service and hospitality subsidiary of Famora Organics. It runs full-scale commercial kitchen operations for corporate functions, weddings, private banquets, and daily institutional meal production.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where in Nigeria does Famora Organics operate?</h3>
+      </details>
+      <details class="faq-item">
+        <summary>Where in Nigeria does Famora Organics operate?</summary>
         <p>Our head office and central commercial kitchen are in Jos, Plateau State, with an operations hub serving Yenagoa in Bayelsa State and a corporate catering desk covering Lagos and the South-West.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What catering services can I book?</h3>
+      </details>
+      <details class="faq-item">
+        <summary>What catering services can I book?</summary>
         <p>Event and banquet catering, daily commercial meal production of hot and cold meals, in-house bakery and pastry production, and menu planning with ingredient sourcing and portion control.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I request a quote?</h3>
+      </details>
+      <details class="faq-item">
+        <summary>How do I request a quote?</summary>
         <p>Send your guest numbers, dates, and location through the inquiry form on this page, email contact@famoraorganics.com, or call +234 810 665 9815.</p>
-      </div>
+      </details>
     </div>
   </div>
 </section>
