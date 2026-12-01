@@ -37,9 +37,20 @@ in `robots.txt` and in `sitemap.xml`.
 
 ## Contact form
 
-No server behind it: submitting opens the visitor's email app, Gmail or Outlook
-with every field filled in, addressed to contact@famoraorganics.com.
+The form posts to the Pages Function in `functions/api/contact.js`, which emails
+the inquiry through Cloudflare Email Service. If that call fails for any reason
+— including before the variables below are set — the page falls back to opening
+the visitor's email app with the inquiry filled in.
 
-To deliver inquiries server-side instead, set `MAIL_HANDLER` near the bottom of
-`index.html` to your endpoint path (for example a Cloudflare Pages Function at
-`/api/contact`). The email handoff stays as the fallback.
+### Variables to set
+
+Pages project > Settings > Variables and secrets:
+
+| Name | Type | Value |
+|---|---|---|
+| `CF_ACCOUNT_ID` | plaintext | Cloudflare account ID |
+| `CF_EMAIL_TOKEN` | secret | API token with the Email Sending permission |
+| `INQUIRY_TO` | plaintext (optional) | Where inquiries arrive. Must be a verified destination address on the free plan |
+| `INQUIRY_FROM` | plaintext (optional) | Sender address on a domain onboarded to Email Sending |
+
+Redeploy after adding them — Pages only picks up variables on a new deployment.
