@@ -807,30 +807,16 @@ textarea{resize:vertical;min-height:132px;}
       form.reset();
     }
 
-    function handoff(){
+    function openMail(){
       status.className = 'form-status show form-status--ok';
       status.innerHTML =
-        '<strong>Finish sending from your email.</strong>' +
-        'Your inquiry is written out and addressed to <a href="mailto:' + INBOX + '">' + INBOX + '</a>. Pick whichever you use and press send there.' +
-        '<div class="row">' +
-          '<a class="mini-btn" href="' + mailto + '">Email app</a>' +
-          '<a class="mini-btn" href="' + gmail + '" target="_blank" rel="noopener">Gmail</a>' +
-          '<a class="mini-btn" href="' + outlook + '" target="_blank" rel="noopener">Outlook</a>' +
-          '<button type="button" class="mini-btn" id="copyBtn">Copy details</button>' +
-        '</div>';
-      document.getElementById('copyBtn').addEventListener('click', function(){
-        var b = this;
-        if (navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(body).then(function(){ b.textContent = 'Copied'; })
-            .catch(function(){ b.textContent = 'Copy blocked - select manually'; });
-        } else {
-          b.textContent = 'Copy unavailable here';
-        }
-      });
-      try { window.location.href = mailto; } catch (err) {}
+        '<strong>Opening your email app.</strong>' +
+        'Your inquiry is filled in and addressed to contact@famoraorganics.com &mdash; press send there to deliver it. ' +
+        'If nothing opened, <a href="' + mailto + '">tap here</a>.';
+      window.location.href = mailto;
     }
 
-    if (!MAIL_HANDLER){ handoff(); return; }
+    if (!MAIL_HANDLER){ openMail(); return; }
 
     var label = submitBtn.textContent;
     submitBtn.disabled = true;
@@ -839,7 +825,7 @@ textarea{resize:vertical;min-height:132px;}
     fetch(MAIL_HANDLER, { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
       .then(function(res){ return res.ok ? res.json() : Promise.reject(); })
       .then(function(j){ if (j && j.ok) { sent(); } else { return Promise.reject(); } })
-      .catch(handoff)
+      .catch(openMail)
       .then(function(){
         submitBtn.disabled = false;
         submitBtn.textContent = label;
